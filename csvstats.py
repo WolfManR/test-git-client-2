@@ -53,3 +53,19 @@ def format_report(rows, names):
             f"max={s['max']:g} mean={s['mean']:.2f} median={s['median']:g}"
         )
     return "\n".join(lines) or "no numeric columns"
+
+
+def main(argv=None):
+    argv = argv if argv is not None else sys.argv[1:]
+    if not argv:
+        print("usage: csvstats.py FILE.csv [more.csv ...]", file=sys.stderr)
+        return 2
+    for path in argv:
+        rows, names = load(Path(path))
+        print(f"== {path}")
+        print(format_report(rows, names))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
