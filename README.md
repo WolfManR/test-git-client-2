@@ -10,3 +10,4 @@
 ## Tests
 
     python -m unittest test_csvstats.py -v
+note: stats for large files included
