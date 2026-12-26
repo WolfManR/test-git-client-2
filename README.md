@@ -13,3 +13,4 @@
 note: stats for large files included
 stats: memory usage tips
 cli: --json output flag
+docs: versioning policy note
