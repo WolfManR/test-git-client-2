@@ -40,3 +40,16 @@ def summarize(values):
         "mean": sum(ordered) / n,
         "median": mid,
     }
+
+
+def format_report(rows, names):
+    lines = []
+    for name in names:
+        s = summarize(list(column_numbers(rows, name)))
+        if s is None:
+            continue
+        lines.append(
+            f"{name}: count={s['count']} min={s['min']:g} "
+            f"max={s['max']:g} mean={s['mean']:.2f} median={s['median']:g}"
+        )
+    return "\n".join(lines) or "no numeric columns"
