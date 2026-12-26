@@ -11,3 +11,4 @@
 
     python -m unittest test_csvstats.py -v
 note: stats for large files included
+stats: memory usage tips
